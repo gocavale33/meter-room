@@ -1,0 +1,45 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Building {
+  id        Int      @id @default(autoincrement())
+  name      String
+  address   String?
+  createdAt DateTime @default(now())
+
+  meters    Meter[]
+}
+
+model Meter {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  name        String
+  utilityType String
+  unit        String
+  buildingId  Int
+  createdAt   DateTime @default(now())
+
+  building    Building @relation(fields: [buildingId], references: [id])
+  readings    Reading[]
+}
+
+model Reading {
+  id          Int      @id @default(autoincrement())
+  value       Float
+  period      DateTime
+  source      String
+  importBatch String?
+  createdAt   DateTime @default(now())
+
+  meterId     Int
+  meter       Meter @relation(fields: [meterId], references: [id])
+
+  @@unique([meterId, period])
+}

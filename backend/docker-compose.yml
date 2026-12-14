@@ -1,0 +1,17 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: meter-room-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: meteruser
+      POSTGRES_PASSWORD: meterpass123
+      POSTGRES_DB: meterroom
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
